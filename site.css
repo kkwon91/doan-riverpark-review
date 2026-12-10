@@ -296,47 +296,9 @@ dialog::backdrop { background: rgba(20,30,25,.38); }
   .identity-name { padding-left: 7px; }
 }
 
-/* 첫 화면: 붉은 띠 + 흰 상자 101:1 (11-24 성준석 부장 요청, 판촉물 띠 디자인 기준) */
-.hero-copy {
-  container-type:inline-size;
-  align-items:stretch;
-  background-color:#a3111c;
-  background-image:
-    linear-gradient(225deg, #7c0a13 0 7%, transparent 7.05%),
-    linear-gradient(225deg, rgba(60,0,6,.16) 0 15%, transparent 15.05%),
-    linear-gradient(45deg, rgba(60,0,6,.14) 0 9%, transparent 9.05%);
-}
-.hero h1.ratio-heading { display:grid; justify-items:stretch; text-align:center; gap:clamp(14px,1.4vw,22px); }
-@font-face { font-family:"Archivo Black"; src:url("assets/site/ratio-figures.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
-.ratio-box { display:block; background:#fff; border:3px solid #e9b8bd; border-radius:12px; padding:.14em .2em .1em; font-size:clamp(72px,26cqi,168px); line-height:1; }
-.ratio-number { display:inline-block; font-family:"Archivo Black",Arial,sans-serif; font-size:1em; font-weight:400; line-height:.95; letter-spacing:-.06em; color:#940c16; white-space:nowrap; }
-.ratio-colon { color:inherit; padding-inline:.025em; }
-.hero .inquiry-hero-actions { justify-content:center; }
-.hero-copy .hero-action { color:#940c16; }
-@media (prefers-reduced-motion:no-preference) {
-  .ratio-number { animation:ratio-arrive .5s cubic-bezier(.19,.72,.28,1) both; }
-  @keyframes ratio-arrive { from { opacity:.6; transform:translateY(.07em); } to { opacity:1; transform:translateY(0); } }
-}
-@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  @supports ((background-clip:text) or (-webkit-background-clip:text)) {
-    .ratio-number {
-      background-image:linear-gradient(110deg, #940c16 40%, #c8303b 45%, #f27a82 49%, #f27a82 51%, #c8303b 55%, #940c16 60%);
-      background-size:300% 100%;
-      background-repeat:no-repeat;
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-      animation:ratio-arrive .5s cubic-bezier(.19,.72,.28,1) both, ratio-shine 5s linear .55s infinite backwards;
-    }
-    @keyframes ratio-shine {
-      0% { background-position:100% 50%; }
-      25%, 100% { background-position:0% 50%; }
-    }
-  }
-}
-.ratio-title { font-size:clamp(26px,2.6vw,44px); line-height:1.2; font-weight:700; letter-spacing:-.045em; color:#fff; }
-.ratio-detail { margin-top:clamp(14px,1.4vw,22px); color:#fff; font-size:clamp(16px,1.3vw,22px); line-height:1.45; font-weight:600; letter-spacing:-.03em; text-align:center; text-wrap:balance; word-break:keep-all; }
-
+.hero-copy { container-type:inline-size; }
+.hero h1.supply-heading { display:grid; justify-items:start; gap:0.3em; font-size:clamp(19px,6.5cqi,32px); font-weight:550; line-height:1.35; word-break:keep-all; }
+.supply-heading strong { color:#fff2d9; font-size:clamp(32px,12.2cqi,70px); font-weight:760; letter-spacing:-.055em; line-height:1.12; }
 /* 장점 3가지 (프리미엄 4 대체) */
 .strengths { border-bottom:1px solid var(--line); scroll-margin-top:80px; }
 .strength-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
