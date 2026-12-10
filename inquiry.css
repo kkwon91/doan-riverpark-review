@@ -25,4 +25,4 @@
 #inquiry-again, #inquiry-retry { min-height:44px; border:1px solid #abb4ae; padding:8px 16px; background:white; border-radius:2px; }
 @media(max-width:800px) { .inquiry-layout { grid-template-columns:1fr; gap:24px; } }
 @media(max-width:520px) { .inquiry-pair { grid-template-columns:1fr; gap:14px; } #inquiry-form { gap:14px; } .inquiry-submit { width:100%; } }
-@media(max-width:800px) { .inquiry-in-view #chat-launch, .inquiry-in-view #feedback-open { visibility:hidden; } }
+@media(max-width:800px) { .inquiry-in-view #chat-launch { visibility:hidden; } }

@@ -130,7 +130,7 @@
     const answer = window.doanHostedAnswer(messages);
     history = [...messages, { role: 'assistant', content: answer.answer }].slice(-8);
     const turn = botTurn(answer);
-    if (document.documentElement.dataset.review !== 'static') {
+    if (document.documentElement.dataset.chatMode !== 'static') {
       const more = textElement('button', 'AI 상세 답변', 'chat-detail-button');
       more.type = 'button';
       more.addEventListener('click', () => {
