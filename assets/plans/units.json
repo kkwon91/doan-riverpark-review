@@ -37,7 +37,7 @@
             "number": 101,
             "exclusiveM2": 48.84,
             "contractM2": 54.0858,
-            "designatedUse": "호프(치킨)",
+            "designatedUse": "일반음식점(치킨·호프)",
             "areas": {
               "detailed": "51,74 102,82 82,212 31,204",
               "simple": "40,23 91,31 71,165 18,155"
@@ -54,7 +54,7 @@
             "number": 102,
             "exclusiveM2": 48.84,
             "contractM2": 54.0858,
-            "designatedUse": "호프(치킨)",
+            "designatedUse": "일반음식점(치킨·호프)",
             "areas": {
               "detailed": "104,83 156,92 137,221 85,212",
               "simple": "93,32 143,40 124,172 73,164"
@@ -280,7 +280,7 @@
             "number": 101,
             "exclusiveM2": 92.3032,
             "contractM2": 107.7454,
-            "designatedUse": "호프(치킨)",
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "168,186 370,186 370,469 168,469",
               "simple": "90,59 242,59 242,273 90,273"
@@ -297,7 +297,7 @@
             "number": 102,
             "exclusiveM2": 45.2,
             "contractM2": 52.7619,
-            "designatedUse": null,
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "370,186 471,186 471,469 370,469",
               "simple": "242,59 319,59 319,273 242,273"
@@ -314,7 +314,7 @@
             "number": 103,
             "exclusiveM2": 45.2,
             "contractM2": 52.7619,
-            "designatedUse": null,
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "471,186 572,186 572,469 471,469",
               "simple": "319,59 394,59 394,273 319,273"
@@ -331,7 +331,7 @@
             "number": 104,
             "exclusiveM2": 45.2,
             "contractM2": 52.7619,
-            "designatedUse": "카페(일괄)",
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "572,186 673,186 673,469 572,469",
               "simple": "394,59 469,59 469,273 394,273"
@@ -348,7 +348,7 @@
             "number": 105,
             "exclusiveM2": 45.2,
             "contractM2": 52.7619,
-            "designatedUse": "카페(일괄)",
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "673,186 773,186 773,469 673,469",
               "simple": "469,59 546,59 546,273 469,273"
@@ -365,7 +365,7 @@
             "number": 106,
             "exclusiveM2": 45.2,
             "contractM2": 52.7619,
-            "designatedUse": "부동산",
+            "designatedUse": "대형마트",
             "areas": {
               "detailed": "773,186 875,186 875,469 773,469",
               "simple": "546,59 622,59 622,273 546,273"
@@ -620,7 +620,7 @@
             "number": 105,
             "exclusiveM2": 55.4195,
             "contractM2": 66.3773,
-            "designatedUse": "호프(치킨)",
+            "designatedUse": "일반음식점(호프, 치킨)",
             "areas": {
               "detailed": "665,30 780,34 772,136 664,135",
               "simple": "463,31 549,35 545,114 463,111"
@@ -637,7 +637,7 @@
             "number": 106,
             "exclusiveM2": 55.0486,
             "contractM2": 65.9331,
-            "designatedUse": "호프(치킨)",
+            "designatedUse": "일반음식점(호프, 치킨)",
             "areas": {
               "detailed": "783,35 897,45 883,145 776,137",
               "simple": "553,37 638,42 630,120 549,115"
@@ -717,7 +717,7 @@
             "number": 101,
             "exclusiveM2": 37.1556,
             "contractM2": 47.3774,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "부동산",
             "areas": {
               "detailed": "873,270 924,270 924,356 896,375 873,375",
               "simple": "743,212 789,212 789,290 765,307 743,307"
@@ -734,7 +734,7 @@
             "number": 102,
             "exclusiveM2": 69.2263,
             "contractM2": 88.271,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "대형마트(일괄)",
             "areas": {
               "detailed": "771,270 868,270 868,375 771,375",
               "simple": "653,212 739,212 739,307 653,307"
@@ -751,7 +751,7 @@
             "number": 103,
             "exclusiveM2": 68.76,
             "contractM2": 87.6764,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "대형마트(일괄)",
             "areas": {
               "detailed": "670,270 767,270 767,375 670,375",
               "simple": "560,212 648,212 648,307 560,307"
@@ -768,7 +768,7 @@
             "number": 104,
             "exclusiveM2": 69.0465,
             "contractM2": 88.0417,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "대형마트(일괄)",
             "areas": {
               "detailed": "569,270 666,270 666,375 569,375",
               "simple": "469,212 555,212 555,307 469,307"
@@ -785,7 +785,7 @@
             "number": 105,
             "exclusiveM2": 69.24,
             "contractM2": 88.2884,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "대형마트(일괄)",
             "areas": {
               "detailed": "469,270 565,270 565,375 469,375",
               "simple": "376,212 463,212 463,307 376,307"
@@ -802,7 +802,7 @@
             "number": 106,
             "exclusiveM2": 66.7818,
             "contractM2": 85.154,
-            "designatedUse": "대형마트·슈퍼마켓(일괄)",
+            "designatedUse": "대형마트(일괄)",
             "areas": {
               "detailed": "368,281 416,281 416,272 463,272 463,375 368,375",
               "simple": "286,221 329,221 329,213 372,213 372,307 286,307"
@@ -819,7 +819,7 @@
             "number": 107,
             "exclusiveM2": 55.524,
             "contractM2": 70.799,
-            "designatedUse": "정육·청과·수산물(일괄)",
+            "designatedUse": "정육·수산·청과 마트(일괄)",
             "areas": {
               "detailed": "203,285 300,204 300,297 246,338",
               "simple": "131,220 222,144 223,237 177,274"
@@ -836,7 +836,7 @@
             "number": 108,
             "exclusiveM2": 91.5026,
             "contractM2": 116.6757,
-            "designatedUse": "정육·청과·수산물(일괄)",
+            "designatedUse": "정육·수산·청과 마트(일괄)",
             "areas": {
               "detailed": "149,224 299,101 302,103 302,189 197,278",
               "simple": "86,166 212,57 225,58 225,137 128,215"
@@ -853,7 +853,7 @@
             "number": 109,
             "exclusiveM2": 76.5769,
             "contractM2": 97.6438,
-            "designatedUse": "정육·청과·수산물(일괄)",
+            "designatedUse": "정육·수산·청과 마트(일괄)",
             "areas": {
               "detailed": "96,162 176,92 284,97 143,214",
               "simple": "37,109 103,49 207,56 80,160"
