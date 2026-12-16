@@ -85,7 +85,7 @@
     $('export').disabled=!filtered.length; $('more').hidden=visibleCount>=filtered.length;
     for(const r of filtered.slice(0,visibleCount)) {
       const tr=document.createElement('tr');
-      for(const [label,cls,value] of [['접수일','date',at(r)],['신청자','',r.name],['연락처','phone',mask(r)],['관심 호실','',unit(r)],['상담 유형','',type(r)],['동의서','',r.signed ? '서명함' : '—'],['상태','',r.status]]) {
+      for(const [label,cls,value] of [['접수일','date',at(r)],['신청자','',r.name],['연락처','phone',mask(r)],['관심 호실','',unit(r)],['등록 구분','',type(r)],['동의서','',r.signed ? '서명함' : '—'],['상태','',r.status]]) {
         const td=node('td','',cls); td.dataset.label=label;
         if(label==='신청자'){
           const btn=node('button',value || '이름 미입력','name'); btn.dataset.id=r.id;
@@ -156,8 +156,8 @@
       }catch(error){if(selected===r)notice.textContent=error.message;}
       finally{reveal.disabled=false;}
     });
-    addFact('연락처',contact);addFact('관심 호실',unit(r));addFact('상담 유형',type(r));addFact('연락 시간',r.time);
-    addFact('개인정보 동의',r.brief?.includes('동의') ? r.brief : '');addFact('문자 수신',r.mkt ? '동의' : '동의 안 함');
+    addFact('연락처',contact);addFact('관심 호실',unit(r));addFact('등록 구분',type(r));addFact('연락 시간',r.time);
+    addFact('개인정보 동의',r.brief?.includes('동의') ? r.brief : '');addFact('광고성 정보 수신',r.mkt ? '동의' : '동의 안 함');
     $('request-msg').textContent=r.msg || '별도 문의 내용 없음'; $('msg-field').hidden=!!r.signed && !r.msg;
     $('sign-field').hidden=!r.signed; $('sign-view').replaceChildren(); $('sign-open').hidden=false;
     $('status').value=r.status;memo.value=r.memo || '';notice.textContent='';
@@ -270,7 +270,7 @@
   }
   $('export').addEventListener('click',()=>{
     const found=currentRows();if(!found.length)return;
-    const lines=[['접수일(한국시간)','이름','연락처(일부 가림)','관심 호실','상담 유형','문의 내용','문자 수신 동의','동의서 서명','처리 상태','상담 메모'],...found.map(r=>[at(r),r.name,mask(r),unit(r),type(r),r.msg,r.mkt ? '동의' : '동의 안 함',r.signed ? at({at:r.signed}) : '',r.status,r.memo])];
+    const lines=[['접수일(한국시간)','이름','연락처(일부 가림)','관심 호실','등록 구분','문의 내용','광고성 정보 수신 동의','동의서 서명','처리 상태','상담 메모'],...found.map(r=>[at(r),r.name,mask(r),unit(r),type(r),r.msg,r.mkt ? '동의' : '동의 안 함',r.signed ? at({at:r.signed}) : '',r.status,r.memo])];
     const blob=new Blob(['\uFEFF'+lines.map(row=>row.map(csvField).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
     const url=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=url;a.download='도안리버파크-관심고객-'+day.format(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);

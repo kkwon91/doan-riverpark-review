@@ -40,8 +40,8 @@
   const kindCounts = rooms => Object.keys(kinds).map(key => [key, rooms.filter(entry => kind(entry) === key).length]).filter(([, total]) => total);
   function legend() {
     return kindCounts(plan().rooms).map(([key, total]) =>
-      `<span><i class="ug-swatch ug-tone-${key}"></i>${kinds[key]}(${terms[key]}) ${total}호실</span>`
-    ).join('') + '<span><i class="ug-swatch ug-swatch-picked"></i>선택한 호실</span>';
+      `<span><b class="ug-chip ug-tone-${key}">${kinds[key]}</b>${terms[key]} · ${total}호실</span>`
+    ).join('') + '<span><b class="ug-chip ug-chip-picked">선택한 호실</b></span>';
   }
   // The leaflet depicts these wings separately. Stack their original extents
   // on phones so each bay remains legible without rearranging adjoining shops.
@@ -62,7 +62,7 @@
     }).join('');
     const tags = rooms.map((entry,i) => {
       const [lx,ly] = entry.vector.label;
-      return `<g class="ug-room-label" data-label-room="${start+i}" data-selected="${start+i===roomIndex}" transform="translate(${lx} ${ly})"><text dominant-baseline="central" class="ug-number" dy="-.36em">${entry.number}</text><text dominant-baseline="central" class="ug-kind" dy="1.16em">${entry.designated ? '지정' : '비지정'}</text></g>`;
+      return `<g class="ug-room-label ug-tone-${kind(entry)}" data-label-room="${start+i}" data-selected="${start+i===roomIndex}" transform="translate(${lx} ${ly})"><text dominant-baseline="central" class="ug-number" dy="-.36em">${entry.number}</text><text dominant-baseline="central" class="ug-kind" dy="1.16em">${entry.designated ? '지정' : '비지정'}</text></g>`;
     }).join('');
     return `<svg class="ug-drawing ug-key-${current.key}" viewBox="${x} ${y} ${w} ${h}" role="group" aria-label="${planName()} ${rooms[0].number}호부터 ${rooms.at(-1).number}호까지의 안내 배치도">${floors}<image class="ug-wallwork" href="${planAsset(media.file)}" width="${width}" height="${height}" aria-hidden="true"/><path class="ug-picked-edge" aria-hidden="true"/><g class="ug-lettering" aria-hidden="true">${tags}</g></svg>`;
   }
@@ -81,7 +81,7 @@
   function tableRows() {
     return complex().plans.map((block, blockIndex) => block.rooms.map((entry, entryIndex) =>
       `<tr><th scope="row"><button type="button" class="ug-table-room" data-ug-table-plan="${blockIndex}" data-ug-table-room="${entryIndex}">${buildingName(block.building)}${entry.number}호</button></th>
-        <td>${kindName(entry)}</td></tr>`
+        <td><span class="ug-chip ug-tone-${kind(entry)}">${kindName(entry)}</span></td></tr>`
     ).join('')).join('');
   }
 
@@ -110,7 +110,13 @@
             </div>
           </div>
           <div class="ug-stage">${guideStage()}</div>
-          <figcaption class="ug-caption"><div class="ug-legend" aria-label="색깔별 상가 구분 안내">${legend()}</div></figcaption>
+          <figcaption class="ug-caption"><div class="ug-legend" aria-label="색깔별 상가 구분 안내">${legend()}</div>
+            <ul class="ug-notes">
+              <li class="ug-note-first"><i>※</i><span>지정 및 비지정 호실의 위치는 모집공고 전까지 <span class="ug-nw">변경될 수 있습니다.</span></span></li>
+              <li><i>※</i><span>지정 상가에는 업종 독점권이 부여됩니다. 비지정 상가에는 지정 업종 외의 업종이 자유롭게 <span class="ug-nw">들어올 수 있습니다.</span></span></li>
+              <li><i>※</i><span>상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 <span class="ug-nw">반드시 확인하시기 바랍니다.</span></span></li>
+              <li><i>※</i><span>지정·비지정 구분은 2026년 12월 16일 <span class="ug-nw">상가 업종도 기준입니다.</span></span></li>
+            </ul></figcaption>
         </figure>
         <div class="ug-unit" aria-label="선택한 호실 정보">
           <div class="ug-unit-head"><label class="ug-field-label" for="ug-select">호실 선택</label>
@@ -127,8 +133,7 @@
           <thead><tr><th scope="col">호실</th><th scope="col">구분</th></tr></thead>
           <tbody>${tableRows()}</tbody>
         </table></div>
-      </details>
-      <p class="ug-source"><b>지정 상가</b>에는 업종 독점권이 부여됩니다. <b>비지정 상가</b>에는 지정 업종 외의 업종이 자유롭게 들어올 수 있습니다.<br>상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.<br>지정·비지정 구분은 2026년 12월 16일 상가 업종도 기준입니다.</p>`;
+      </details>`;
     selectRoom(roomIndex);
   }
 
@@ -137,7 +142,10 @@
     const picked = room();
     const select = first('#ug-select');
     select.value = String(index);
-    first('[data-ug-value="use"]').textContent = kindName(picked);
+    const badge = document.createElement('span');
+    badge.className = 'ug-chip ug-tone-' + kind(picked);
+    badge.textContent = kindName(picked);
+    first('[data-ug-value="use"]').replaceChildren(badge);
     all('[data-ug-room]').forEach(shape => {
       const active = Number(shape.dataset.ugRoom) === index;
       shape.setAttribute('aria-pressed', String(active));

@@ -125,9 +125,9 @@
     if (!form.reportValidity()) return;
     const plan = plans.find(item => item.key === area.value);
     const data = {
-      kind:fields.namedItem('kind').value, name:name.value.trim(), phone:digits,
+      kind:'invest', subject:'홈페이지 등록', name:name.value.trim(), phone:digits,
       area:plan?.label || '', unit:unit.value, msg:fields.namedItem('msg').value.trim(),
-      agree:fields.namedItem('agree').checked, brief:'관심고객 등록 개인정보 수집·이용 동의(2026-12-14)',
+      agree:fields.namedItem('agree').checked, brief:'관심고객 등록 개인정보 수집·이용 동의(2026-12-16 약관)',
       mkt:fields.namedItem('mkt').checked, page:'관심고객 등록'
     };
     submitting = true;
