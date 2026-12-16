@@ -45,21 +45,41 @@
       const rule = svg('polyline', {class:'dm-leader', points:area.line});
       const label = svg('text', {class:'dm-callout', x:area.x, y:area.y, 'text-anchor':area.end ? 'end' : 'start'});
       label.textContent = area.label;
-      link.append(description, rule, hit, label);
+      const tag = svg('rect', {class:'dm-tag', rx:'.7'});
+      link.append(description, rule, hit, tag, label);
       layer.append(link);
     }
     return layer;
   }
 
-  figure.querySelector('.dm-map').append(overlay());
+  const map = figure.querySelector('.dm-map');
+  const drawing = overlay();
+  map.append(drawing);
+
+  function mark(place) {
+    drawing.querySelectorAll('.dm-spot').forEach(spot => {
+      const here = spot.dataset.dmPlace === place;
+      spot.classList.toggle('dm-here', here);
+      if (!here) return spot.removeAttribute('aria-current');
+      spot.setAttribute('aria-current', 'location');
+      const box = spot.querySelector('.dm-callout').getBBox();
+      const tag = spot.querySelector('.dm-tag');
+      Object.entries({x:box.x - 1.1, y:box.y - .3, width:box.width + 2.2, height:box.height + .6}).forEach(([key, value]) => tag.setAttribute(key, value));
+      drawing.append(spot);
+    });
+  }
+
+  window.addEventListener('doan:mark-map', event => mark(event.detail?.place));
   window.addEventListener('doan:restore-map', event => {
     const {place, list: useList} = event.detail || {};
     requestAnimationFrame(() => {
       if (useList) list.open = true;
-      const scope = useList ? nav : figure.querySelector('.dm-overlay');
+      mark(place);
+      const scope = useList ? nav : drawing;
       const link = [...scope.querySelectorAll('[data-dm-place]')].find(el => el.dataset.dmPlace === place);
-      (link || figure.querySelector('.dm-map')).scrollIntoView({block:'center', behavior:'instant'});
-      (link || scope.querySelector('a'))?.focus({preventScroll:true});
+      const wholeMap = !useList && map.offsetHeight < innerHeight - 100;
+      (wholeMap || !link ? map : link).scrollIntoView({block:'center', behavior:'instant'});
+      link?.focus({preventScroll:true});
     });
   });
 })();

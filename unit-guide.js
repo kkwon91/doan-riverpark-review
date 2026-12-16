@@ -24,6 +24,7 @@
   let planIndex = 0;
   let roomIndex = 0;
   let explicitSelection = false;
+  let returnToDrawing = false;
   const compactScreen = window.matchMedia('(max-width: 690px)');
   const complex = () => complexes[complexIndex];
   const plan = () => complex().plans[planIndex];
@@ -236,6 +237,7 @@
   }
 
   function focusPlan() {
+    clearMapMark();
     requestAnimationFrame(() => {
       const target = first('.ug-figure');
       target.scrollIntoView({block:'start', behavior:'instant'});
@@ -246,6 +248,7 @@
 
   function rememberChoice() {
     const previous = new URL(location.href);
+    clearMapMark();
     explicitSelection = true;
     first('.ug-route-bar').hidden = false;
     const url = pickedUrl();
@@ -275,6 +278,21 @@
     return url;
   }
 
+  // The map marks complex 1 in two places, so the last link whose first room
+  // is not past the chosen room is the one that contains it.
+  function currentPlace() {
+    let place;
+    for (const link of document.querySelectorAll('.dm-groups a[data-dm-place]')) {
+      const target = findAddress(new URL(link.getAttribute('href'), location.href));
+      if (target && target[0] === complexIndex && target[1] === planIndex && target[2] <= roomIndex) place = link.dataset.dmPlace;
+    }
+    return place;
+  }
+
+  function clearMapMark() {
+    window.dispatchEvent(new CustomEvent('doan:mark-map', {detail:{}}));
+  }
+
   function restoreMap(origin) {
     explicitSelection = false;
     first('.ug-route-bar').hidden = true;
@@ -297,11 +315,13 @@
 
   function goBackToMap() {
     if (history.state?.doanPlanFromMap) {
+      returnToDrawing = true;
       history.back();
       return;
     }
-    writeHistory('pushState', {doanMapOrigin:{}}, mapUrl());
-    restoreMap({});
+    const origin = {place:currentPlace()};
+    writeHistory('pushState', {doanMapOrigin:origin}, mapUrl());
+    restoreMap(origin);
   }
 
   const actions = {
@@ -313,12 +333,18 @@
   function wireControls() {
     document.addEventListener('click', onLocationLink);
     window.addEventListener('popstate', () => {
+      const viewed = explicitSelection ? currentPlace() : undefined;
+      const toDrawing = returnToDrawing;
+      returnToDrawing = false;
       if (applyAddress()) {
         return;
       }
       explicitSelection = false;
       first('.ug-route-bar').hidden = true;
-      if (location.hash === '#district-locations') restoreMap(history.state?.doanMapOrigin || {});
+      if (location.hash === '#district-locations') {
+        const origin = history.state?.doanMapOrigin || {};
+        restoreMap({place:viewed || origin.place, list:!toDrawing && origin.list});
+      }
     });
     compactScreen.addEventListener('change', () => {
       first('.ug-stage').innerHTML = guideStage();

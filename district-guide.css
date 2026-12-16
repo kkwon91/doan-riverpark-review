@@ -9,6 +9,12 @@
 .dm-spot:hover .dm-hit, .dm-spot:focus-visible .dm-hit { fill: #56162b; stroke: #fff; stroke-width: .85px; }
 .dm-spot:hover .dm-callout, .dm-spot:focus-visible .dm-callout { fill: #4e0c20; text-decoration: underline; }
 .dm-spot:focus-visible { outline: 1px solid #64192d; outline-offset: 2px; }
+.dm-tag { display: none; }
+.dm-here .dm-tag { display: block; fill: #761f31; stroke: #fff; stroke-width: .4px; pointer-events: all; }
+.dm-spot.dm-here .dm-hit { fill: #761f31; stroke: #fff; stroke-width: 1.7px; paint-order: stroke; }
+.dm-here .dm-leader { stroke: #56162b; stroke-width: .7px; }
+.dm-spot.dm-here .dm-callout { fill: #fff; stroke: none; }
+.dm-spot.dm-here:focus, .dm-spot:focus:not(:focus-visible) { outline: none; }
 .dm-expand { position: absolute; z-index: 1; right: 10px; bottom: 10px; min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #fff; border: 1px solid #bbc4bd; color: #344438; font: inherit; font-size: 13px; cursor: zoom-in; }
 .dm-expand[hidden] { display: none; }
 .dm-expand .ico { width: 16px; height: 16px; }
