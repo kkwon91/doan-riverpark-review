@@ -60,7 +60,9 @@
   function showEvidence(sources) {
     const details = document.createElement('details');
     details.className = 'chat-sources';
-    const distinct = [...new Set(sources.map(item => item.document + ' ' + item.page + '쪽'))];
+    const pages = new Map();
+    for (const item of sources) pages.set(item.document, new Set([...(pages.get(item.document) || []), item.page]));
+    const distinct = [...pages].map(([name, list]) => name + ' ' + [...list].sort((a, b) => a - b).join('·') + '쪽');
     details.append(textElement('summary', '근거 보기 · ' + distinct.join(', ')));
     for (const source of sources) {
       const evidence = document.createElement('div');

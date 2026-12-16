@@ -33,18 +33,13 @@
   const planName = () => complex().complex + '단지 ' + buildingName(plan().building) + '상가';
   window.doanReviewContext = () => explicitSelection && complexes ? {plan:plan().key, room:room().number} : null;
 
-  const categories = {
-    dining: '식음료', retail: '판매', office: '부동산', open: '정해진 업종 없음'
-  };
-  function category(entry) {
-    if (!entry.designatedUse) return 'open';
-    if (entry.designatedUse === '부동산') return 'office';
-    if (/호프|베이커리|카페/.test(entry.designatedUse)) return 'dining';
-    return 'retail';
-  }
+  const kinds = {set: '지정 상가', open: '비지정 상가'};
+  const kind = entry => entry.designated ? 'set' : 'open';
+  const kindName = entry => kinds[kind(entry)];
+  const kindCounts = rooms => Object.keys(kinds).map(key => [key, rooms.filter(entry => kind(entry) === key).length]).filter(([, total]) => total);
   function legend() {
-    return [...new Set(plan().rooms.map(category))].map(key =>
-      `<span><i class="ug-swatch ug-tone-${key}"></i>${categories[key]}</span>`
+    return kindCounts(plan().rooms).map(([key, total]) =>
+      `<span><i class="ug-swatch ug-tone-${key}"></i>${kinds[key]} ${total}호실</span>`
     ).join('') + '<span><i class="ug-swatch ug-swatch-picked"></i>선택한 호실</span>';
   }
   // The leaflet depicts these wings separately. Stack their original extents
@@ -59,14 +54,14 @@
     const [width,height] = media.size;
     const [x,y,w,h,start,end] = part || [0,0,width,height,0,current.rooms.length];
     const rooms = current.rooms.slice(start,end);
-    const indexTag = entry => `${entry.number}호 · ${entry.designatedUse || '정해진 업종 없음'}`;
+    const indexTag = entry => `${entry.number}호 · ${kindName(entry)}`;
     const floors = rooms.map((entry,i) => {
       const index = start+i;
-      return `<path class="ug-floor ug-tone-${category(entry)}" d="${entry.vector.path}" data-ug-room="${index}" tabindex="${index === roomIndex ? 0 : -1}" role="button" aria-pressed="${index === roomIndex}" aria-label="${buildingName(current.building)}${entry.number}호 선택"><title>${indexTag(entry)}</title></path>`;
+      return `<path class="ug-floor ug-tone-${kind(entry)}" d="${entry.vector.path}" data-ug-room="${index}" tabindex="${index === roomIndex ? 0 : -1}" role="button" aria-pressed="${index === roomIndex}" aria-label="${buildingName(current.building)}${entry.number}호 ${kindName(entry)} 선택"><title>${indexTag(entry)}</title></path>`;
     }).join('');
     const tags = rooms.map((entry,i) => {
       const [lx,ly] = entry.vector.label;
-      return `<g class="ug-room-label" data-label-room="${start+i}" data-selected="${start+i===roomIndex}" transform="translate(${lx} ${ly})"><text dominant-baseline="central" class="ug-number">${entry.number}</text></g>`;
+      return `<g class="ug-room-label" data-label-room="${start+i}" data-selected="${start+i===roomIndex}" transform="translate(${lx} ${ly})"><text dominant-baseline="central" class="ug-number" dy="-.36em">${entry.number}</text><text dominant-baseline="central" class="ug-kind" dy="1.16em">${entry.designated ? '지정' : '비지정'}</text></g>`;
     }).join('');
     return `<svg class="ug-drawing ug-key-${current.key}" viewBox="${x} ${y} ${w} ${h}" role="group" aria-label="${planName()} ${rooms[0].number}호부터 ${rooms.at(-1).number}호까지의 안내 배치도">${floors}<image class="ug-wallwork" href="${planAsset(media.file)}" width="${width}" height="${height}" aria-hidden="true"/><path class="ug-picked-edge" aria-hidden="true"/><g class="ug-lettering" aria-hidden="true">${tags}</g></svg>`;
   }
@@ -76,7 +71,7 @@
     const art = split ? split.map(part=>vectorPlan(part)).join('') : vectorPlan();
     const openingSide = complex().complex === 2 ? 'above' : 'below';
     return `<div class="ug-board ${split ? 'ug-stacked' : ''} ug-road-${openingSide}" data-plan="${key}">
-      <div class="ug-board-key"><span>호실 번호</span>${split ? '<span class="ug-split-note">좌·우 구간을 위아래로 표시</span>' : ''}</div>
+      <div class="ug-board-key"><span>호실 번호와 지정·비지정</span>${split ? '<span class="ug-split-note">좌·우 구간을 위아래로 표시</span>' : ''}</div>
       <div class="ug-board-scroll"><div class="ug-board-art">${art}</div></div>
       <div class="ug-street"><span>${openingSide === 'above' ? '↑' : '↓'} 대로변 방향</span></div>
     </div>`;
@@ -85,7 +80,7 @@
   function tableRows() {
     return complex().plans.map((block, blockIndex) => block.rooms.map((entry, entryIndex) =>
       `<tr><th scope="row"><button type="button" class="ug-table-room" data-ug-table-plan="${blockIndex}" data-ug-table-room="${entryIndex}">${buildingName(block.building)}${entry.number}호</button></th>
-        <td>${entry.designatedUse || '정해진 업종 없음'}</td></tr>`
+        <td>${kindName(entry)}</td></tr>`
     ).join('')).join('');
   }
 
@@ -103,6 +98,7 @@
       <dl class="ug-complex-facts" aria-label="${item.complex}단지 규모">
         <div><dt>공동주택</dt><dd>${count(item.households)}세대</dd></div>
         <div><dt>상가</dt><dd>${item.buildingCount}개동 · ${item.unitCount}호실</dd></div>
+        <div><dt>구분</dt><dd>${kindCounts(item.plans.flatMap(block => block.rooms)).map(([key, total]) => `${kinds[key].slice(0, -3)} ${total}호실`).join(' · ')}</dd></div>
       </dl>
       <div class="ug-workspace">
         <figure class="ug-figure">
@@ -113,25 +109,25 @@
             </div>
           </div>
           <div class="ug-stage">${guideStage()}</div>
-          <figcaption class="ug-caption"><div class="ug-legend" aria-label="색깔별 업종 안내">${legend()}</div></figcaption>
+          <figcaption class="ug-caption"><div class="ug-legend" aria-label="색깔별 상가 구분 안내">${legend()}</div></figcaption>
         </figure>
         <div class="ug-unit" aria-label="선택한 호실 정보">
           <div class="ug-unit-head"><label class="ug-field-label" for="ug-select">호실 선택</label>
           <div class="ug-select-wrap"><select id="ug-select" class="ug-select">${options}</select>${icon('chevron')}</div></div>
           <dl class="ug-unit-facts">
-            <div><dt>입점 업종</dt><dd data-ug-value="use"></dd></div>
+            <div><dt>구분</dt><dd data-ug-value="use"></dd></div>
           </dl>
           <button type="button" class="ug-ask" data-ug-action="ask">${icon('chat')}이 호실 AI 상담</button>
         </div>
       </div>
       <details class="ug-table-wrap">
-        <summary><span>${item.complex}단지 호실별 입점 업종</span>${icon('plus')}</summary>
-        <div class="ug-table-scroll"><table class="ug-table"><caption class="ug-sr">${item.complex}단지 전체 ${item.unitCount}개 호실의 입점 업종</caption>
-          <thead><tr><th scope="col">호실</th><th scope="col">입점 업종</th></tr></thead>
+        <summary><span>${item.complex}단지 호실별 지정·비지정</span>${icon('plus')}</summary>
+        <div class="ug-table-scroll"><table class="ug-table"><caption class="ug-sr">${item.complex}단지 전체 ${item.unitCount}개 호실의 지정·비지정 구분</caption>
+          <thead><tr><th scope="col">호실</th><th scope="col">구분</th></tr></thead>
           <tbody>${tableRows()}</tbody>
         </table></div>
       </details>
-      <p class="ug-source">상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.<br>호실별 업종은 2026년 12월 11일 상가 배치도 수정본 기준입니다.</p>`;
+      <p class="ug-source"><b>지정 상가</b>는 들어올 업종이 정해진 호실이고, <b>비지정 상가</b>에는 지정 업종 외의 업종이 자유롭게 들어올 수 있습니다.<br>상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.<br>지정·비지정 구분은 2026년 12월 16일 상가 업종도 기준입니다.</p>`;
     selectRoom(roomIndex);
   }
 
@@ -140,7 +136,7 @@
     const picked = room();
     const select = first('#ug-select');
     select.value = String(index);
-    first('[data-ug-value="use"]').textContent = picked.designatedUse || '정해진 업종 없음';
+    first('[data-ug-value="use"]').textContent = kindName(picked);
     all('[data-ug-room]').forEach(shape => {
       const active = Number(shape.dataset.ugRoom) === index;
       shape.setAttribute('aria-pressed', String(active));
@@ -162,7 +158,7 @@
         scroller.scrollLeft += (bounds.left + bounds.right - frame.left - frame.right) / 2;
       }
     }
-    first('.ug-announcement').textContent = complex().complex + '단지 ' + roomName() + ' · ' + (picked.designatedUse || '정해진 업종 없음');
+    first('.ug-announcement').textContent = complex().complex + '단지 ' + roomName() + ' · ' + kindName(picked);
   }
 
   function activateComplex(index, block = 0, unit = 0) {
@@ -301,7 +297,7 @@
 
   const actions = {
     ask: () => window.dispatchEvent(new CustomEvent('doan:ask', {
-      detail: { question: complex().complex + '단지 ' + roomName() + '의 입점 업종을 알려주세요.' }
+      detail: { question: complex().complex + '단지 ' + roomName() + '는 지정 상가인가요?' }
     }))
   };
 

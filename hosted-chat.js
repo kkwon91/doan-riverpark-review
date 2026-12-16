@@ -11,7 +11,7 @@
       ratio: ["상가 한 곳당 몇 가구인가요","배후 수요와 산정 기준","단지별 배후세대","호실당 세대 수"],
       overview: ["단지별로 상가 몇 개씩 있나요","총 몇 세대인가요","단지별 상가 호실 수와 세대수","사업 개요와 규모","상가가 몇 동으로 지어지나요","가구 수 알려줘","어느 단지가 가장 규모가 큰가요","상가 공급 현황","단지별 현황과 상가 구성","몇 가구가 살아요","이 단지는 상가가 몇 실이야"],
       room: ["호실 전용면적은 얼마인가요","계약면적도 알려줘","제곱미터와 평수","전용과 계약 면적은 어떻게 돼요","점포 넓이와 용도가 궁금해","101호에 어떤 업종이 지정됐나요","A동 면적","가장 넓은 점포는 어디예요","호실의 크기","점포 제일 작은 곳","몇 평인지 알고 싶어"],
-      industry: ["편의점으로 지정된 호실을 알려주세요","카페를 열 만한 상가는요","비지정 호실은 어디인가요","업종 지정 표기","어떤 업종이 들어오나요","중개사무소 자리 목록","제과점이나 빵집 호실","마트나 정육점으로 지정된 곳","입점할 수 있는 가게 종류","치킨 가게 할 수 있는 곳","비지정 공실 개수","추천 업종은 어떻게 되나요"],
+      industry: ["편의점으로 지정된 호실을 알려주세요","카페를 열 만한 상가는요","비지정 호실은 어디인가요","지정 상가는 몇 곳인가요","지정 비지정 구분","업종 지정 표기","어떤 업종이 들어오나요","중개사무소 자리 목록","제과점이나 빵집 호실","마트나 정육점으로 지정된 곳","입점할 수 있는 가게 종류","치킨 가게 할 수 있는 곳","비지정 공실 개수","추천 업종은 어떻게 되나요"],
       price: ["분양가와 임대료는 얼마인가요","상가 가격이 어떻게 되죠","이 점포는 얼마예요","계약금 중도금 잔금","평당 가격","보증금이나 월세는","비용 알고 싶어요","얼마에 분양해요","할인 혜택이 있나요"],
       stock: ["남은 호실이 있나요","잔여 상가와 계약 가능 여부","지금 분양하고 있어요","여기 계약 끝났나요","이미 팔렸나요","실시간 입점 현황","바로 영업할 수 있나요","오늘 비어 있는 점포","공실 있는 곳 있나요"],
       contact: ["분양 문의 전화번호가 뭐예요","어디로 연락하면 되나요","담당자에게 전화하고 싶어요","모델하우스 주소와 찾아가는 길","견본주택은 어디 있나요","방문하려면 어떻게 가죠","상담 문의처","모델하우스 영업시간","상담 예약하는 방법","홍보관 위치"],
@@ -25,72 +25,69 @@
       {"complex":5,"households":443,"unitCount":5,"buildingCount":1}
     ],
     rooms: [
-      [1,null,101,"일반음식점(치킨·호프)"],
-      [1,null,102,"일반음식점(치킨·호프)"],
-      [1,null,103,"편의점(일괄)"],
-      [1,null,104,"편의점(일괄)"],
-      [1,null,105,"부동산"],
-      [1,null,106,"부동산"],
-      [1,null,107,"부동산"],
-      [1,null,108,"부동산"],
-      [1,null,109,"베이커리(일괄)"],
-      [1,null,110,"베이커리(일괄)"],
-      [1,null,111,null],
-      [1,null,112,null],
-      [2,"A",101,"대형마트"],
-      [2,"A",102,"대형마트"],
-      [2,"A",103,"대형마트"],
-      [2,"A",104,"대형마트"],
-      [2,"A",105,"대형마트"],
-      [2,"A",106,"대형마트"],
-      [2,"A",107,"부동산"],
-      [2,"B",108,"부동산"],
-      [2,"B",109,"부동산"],
-      [2,"B",110,null],
-      [2,"B",111,null],
-      [2,"B",112,"편의점"],
-      [3,"A",101,"부동산"],
-      [3,"A",102,"부동산"],
-      [3,"A",103,"편의점(일괄)"],
-      [3,"A",104,"편의점(일괄)"],
-      [3,"A",105,"일반음식점(호프, 치킨)"],
-      [3,"A",106,"일반음식점(호프, 치킨)"],
-      [3,"A",107,"베이커리(일괄)"],
-      [3,"A",108,"베이커리(일괄)"],
-      [3,"B",101,"부동산"],
-      [3,"B",102,"대형마트(일괄)"],
-      [3,"B",103,"대형마트(일괄)"],
-      [3,"B",104,"대형마트(일괄)"],
-      [3,"B",105,"대형마트(일괄)"],
-      [3,"B",106,"대형마트(일괄)"],
-      [3,"B",107,"정육·수산·청과 마트(일괄)"],
-      [3,"B",108,"정육·수산·청과 마트(일괄)"],
-      [3,"B",109,"정육·수산·청과 마트(일괄)"],
-      [5,null,101,null],
-      [5,null,102,"부동산"],
-      [5,null,103,null],
-      [5,null,104,null],
-      [5,null,105,null]
+      [1,null,101,true],
+      [1,null,102,true],
+      [1,null,103,true],
+      [1,null,104,true],
+      [1,null,105,true],
+      [1,null,106,true],
+      [1,null,107,true],
+      [1,null,108,true],
+      [1,null,109,true],
+      [1,null,110,true],
+      [1,null,111,false],
+      [1,null,112,false],
+      [2,"A",101,true],
+      [2,"A",102,true],
+      [2,"A",103,true],
+      [2,"A",104,true],
+      [2,"A",105,true],
+      [2,"A",106,true],
+      [2,"A",107,true],
+      [2,"B",108,true],
+      [2,"B",109,true],
+      [2,"B",110,false],
+      [2,"B",111,false],
+      [2,"B",112,true],
+      [3,"A",101,true],
+      [3,"A",102,true],
+      [3,"A",103,true],
+      [3,"A",104,true],
+      [3,"A",105,true],
+      [3,"A",106,true],
+      [3,"A",107,true],
+      [3,"A",108,true],
+      [3,"B",101,true],
+      [3,"B",102,true],
+      [3,"B",103,true],
+      [3,"B",104,true],
+      [3,"B",105,true],
+      [3,"B",106,false],
+      [3,"B",107,false],
+      [3,"B",108,false],
+      [3,"B",109,false],
+      [5,null,101,true],
+      [5,null,102,true],
+      [5,null,103,false],
+      [5,null,104,false],
+      [5,null,105,false]
     ],
     sources: [
       {"id":"brief-overview","document":"부동산 배포자료","page":2,"title":"사업개요 및 단지 위치","text":"힐스테이트 도안리버파크 1·2·3·5단지 공동주택 4,643세대, 단지 내 상가 총 46호실. 1단지 1,124세대·12호실 / 2단지 1,437세대·12호실 / 3단지 1,639세대·17호실 / 5단지 443세대·5호실."},
       {"id":"final-retail","document":"상가 분양 안내 판촉물(12월 7일)","page":5,"title":"상가 규모와 업종 지정","text":"4,643세대의 생활을 채우는 단, 46개의 상가! 호실별 업종 지정 분양 (일부미지정)."},
       {"id":"leaf-contact","document":"상가 분양 안내 판촉물(12월 7일)","page":5,"title":"모델하우스와 분양 문의","text":"모델하우스 주소 대전광역시 서구 도안동 1557. 분양 문의 전화 1551-5329. 모델하우스 운영시간, 예약 방법과 각 상가의 상세 지번은 분양 자료에 기재되어 있지 않습니다."},
-      {"id":"leaf-terms","document":"상가 배치도 수정본(12월 11일)","page":2,"title":"분양 자료의 안내 범위","text":"상가 배치도에는 1·2·3·5단지 호실별 위치와 업종이 실려 있습니다. 분양가, 계약금·중도금·잔금, 임대료, 실시간 잔여·계약·입점·영업 현황, 예상 매출이나 수익률은 이 자료에 없습니다. 상가 면적과 실제 계약 여부는 분양 문의처에서 확인해야 합니다."},
-      {"id":"leaf-sectors","document":"상가 배치도 수정본(12월 11일)","page":2,"title":"단지별 업종 표기","text":"1단지는 지정 10호실, 비지정 2호실입니다. 2단지는 지정 10호실, 비지정 2호실입니다. 3단지는 A동 8호실, B동 9호실 모두 지정으로 표기되었습니다. 5단지는 지정 1호실, 비지정 4호실로 표기되었습니다. 비지정과 일괄의 세부 계약·입점 조건은 분양 문의처에서 확인합니다."},
+      {"id":"leaf-terms","document":"상가 업종도(12월 16일)","page":1,"title":"분양 자료의 안내 범위","text":"상가 업종도에는 1·2·3·5단지 호실별 위치와 지정·비지정 구분이 실려 있습니다. 분양가, 계약금·중도금·잔금, 임대료, 실시간 잔여·계약·입점·영업 현황, 예상 매출이나 수익률은 이 자료에 없습니다. 상가 면적과 호실별 업종, 실제 계약 여부는 분양 문의처에서 확인해야 합니다."},
+      {"id":"leaf-sectors","document":"상가 업종도(12월 16일)","page":1,"title":"단지별 지정·비지정 호실 수","text":"전체 46호실 중 지정 35호실, 비지정 11호실입니다. 1단지는 지정 10호실, 비지정 2호실입니다. 2단지는 지정 10호실, 비지정 2호실입니다. 3단지는 지정 13호실, 비지정 4호실입니다. 5단지는 지정 2호실, 비지정 3호실입니다. 세부 계약·입점 조건은 분양 문의처에서 확인합니다."},
       {"id":"brief-1","document":"부동산 배포자료","page":4,"title":"1단지 입지 및 개요","text":"1단지 공동주택 1,124세대. 단지 내 상가 1개동 12호실."},
-      {"id":"leaf-1-units","document":"상가 배치도 수정본(12월 11일)","page":3,"title":"1단지 호실별 업종","text":"1단지 12호실. 아래 순서는 호실, 업종입니다.\n101호 | 일반음식점(치킨·호프)\n102호 | 일반음식점(치킨·호프)\n103호 | 편의점(일괄)\n104호 | 편의점(일괄)\n105호 | 부동산\n106호 | 부동산\n107호 | 부동산\n108호 | 부동산\n109호 | 베이커리(일괄)\n110호 | 베이커리(일괄)\n111호 | 비지정\n112호 | 비지정"},
-      {"id":"brief-1-recommendations","document":"부동산 배포자료","page":5,"title":"1단지 추천업종","text":"1단지 호실표의 추천업종란에 111호 카페(일괄), 112호 카페(일괄)으로 기재되어 있습니다. 추천업종은 지정업종·입점 확정과 구분됩니다."},
+      {"id":"leaf-1-units","document":"상가 업종도(12월 16일)","page":1,"title":"1단지 지정·비지정 호실","text":"1단지 12호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 지정\n104호 | 지정\n105호 | 지정\n106호 | 지정\n107호 | 지정\n108호 | 지정\n109호 | 지정\n110호 | 지정\n111호 | 비지정\n112호 | 비지정"},
       {"id":"brief-2","document":"부동산 배포자료","page":6,"title":"2단지 입지 및 개요","text":"2단지 공동주택 1,437세대. 단지 내 상가 2개동 12호실."},
-      {"id":"leaf-2-A","document":"상가 배치도 수정본(12월 11일)","page":4,"title":"2단지 A동 호실별 업종","text":"2단지 A동 7호실. 아래 순서는 호실, 업종입니다.\n101호 | 대형마트\n102호 | 대형마트\n103호 | 대형마트\n104호 | 대형마트\n105호 | 대형마트\n106호 | 대형마트\n107호 | 부동산"},
-      {"id":"leaf-2-B","document":"상가 배치도 수정본(12월 11일)","page":5,"title":"2단지 B동 호실별 업종","text":"2단지 B동 5호실. 아래 순서는 호실, 업종입니다.\n108호 | 부동산\n109호 | 부동산\n110호 | 비지정\n111호 | 비지정\n112호 | 편의점"},
-      {"id":"brief-2-recommendations","document":"부동산 배포자료","page":7,"title":"2단지 추천업종","text":"2단지 호실표의 추천업종란에 B동 110호 일반음식점, B동 111호 일반음식점으로 기재되어 있습니다. 추천업종은 지정업종·입점 확정과 구분됩니다."},
+      {"id":"leaf-2-A","document":"상가 업종도(12월 16일)","page":2,"title":"2단지 A동 지정·비지정 호실","text":"2단지 A동 7호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 지정\n104호 | 지정\n105호 | 지정\n106호 | 지정\n107호 | 지정"},
+      {"id":"leaf-2-B","document":"상가 업종도(12월 16일)","page":3,"title":"2단지 B동 지정·비지정 호실","text":"2단지 B동 5호실. 아래 순서는 호실, 구분입니다.\n108호 | 지정\n109호 | 지정\n110호 | 비지정\n111호 | 비지정\n112호 | 지정"},
       {"id":"brief-3","document":"부동산 배포자료","page":8,"title":"3단지 입지 및 개요","text":"3단지 공동주택 1,639세대. 단지 내 상가 2개동 17호실."},
-      {"id":"leaf-3-A","document":"상가 배치도 수정본(12월 11일)","page":6,"title":"3단지 A동 호실별 업종","text":"3단지 A동 8호실. 아래 순서는 호실, 업종입니다.\n101호 | 부동산\n102호 | 부동산\n103호 | 편의점(일괄)\n104호 | 편의점(일괄)\n105호 | 일반음식점(호프, 치킨)\n106호 | 일반음식점(호프, 치킨)\n107호 | 베이커리(일괄)\n108호 | 베이커리(일괄)"},
-      {"id":"leaf-3-B","document":"상가 배치도 수정본(12월 11일)","page":7,"title":"3단지 B동 호실별 업종","text":"3단지 B동 9호실. 아래 순서는 호실, 업종입니다.\n101호 | 부동산\n102호 | 대형마트(일괄)\n103호 | 대형마트(일괄)\n104호 | 대형마트(일괄)\n105호 | 대형마트(일괄)\n106호 | 대형마트(일괄)\n107호 | 정육·수산·청과 마트(일괄)\n108호 | 정육·수산·청과 마트(일괄)\n109호 | 정육·수산·청과 마트(일괄)"},
+      {"id":"leaf-3-A","document":"상가 업종도(12월 16일)","page":4,"title":"3단지 A동 지정·비지정 호실","text":"3단지 A동 8호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 지정\n104호 | 지정\n105호 | 지정\n106호 | 지정\n107호 | 지정\n108호 | 지정"},
+      {"id":"leaf-3-B","document":"상가 업종도(12월 16일)","page":5,"title":"3단지 B동 지정·비지정 호실","text":"3단지 B동 9호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 지정\n104호 | 지정\n105호 | 지정\n106호 | 비지정\n107호 | 비지정\n108호 | 비지정\n109호 | 비지정"},
       {"id":"brief-5","document":"부동산 배포자료","page":11,"title":"5단지 입지 및 개요","text":"5단지 공동주택 443세대. 단지 내 상가 1개동 5호실."},
-      {"id":"leaf-5-units","document":"상가 배치도 수정본(12월 11일)","page":8,"title":"5단지 호실별 업종","text":"5단지 5호실. 아래 순서는 호실, 업종입니다.\n101호 | 비지정\n102호 | 부동산\n103호 | 비지정\n104호 | 비지정\n105호 | 비지정"},
-      {"id":"brief-5-recommendations","document":"부동산 배포자료","page":12,"title":"5단지 추천업종","text":"5단지 호실표의 추천업종란에 101호 편의점, 103호 일반음식점으로 기재되어 있습니다. 추천업종은 지정업종·입점 확정과 구분됩니다."},
+      {"id":"leaf-5-units","document":"상가 업종도(12월 16일)","page":6,"title":"5단지 지정·비지정 호실","text":"5단지 5호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 비지정\n104호 | 비지정\n105호 | 비지정"},
       {"id":"review-management","document":"홈페이지 업종 안내","page":1,"title":"업종 안내","text":"상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다."}
     ],
   };
@@ -100,8 +97,8 @@
   const managementNote = '상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.';
   const complexes = new Map(data.complexes.map(row => [row.complex, row]));
   const zoneNumbers = [...complexes.keys()];
-  const rooms = data.rooms.map(([zone, wing, number, trade]) => ({
-    zone, wing, number, trade, source: `leaf-${zone}-${wing || 'units'}`
+  const rooms = data.rooms.map(([zone, wing, number, designated]) => ({
+    zone, wing, number, designated, source: `leaf-${zone}-${wing || 'units'}`
   }));
   const contactText = bySource.get('leaf-contact').text;
   const phone = contactText.match(/\b\d{4}-\d{4}\b/)[0];
@@ -109,6 +106,8 @@
   // 면적 질문은 전화 문의로 안내한다.
   const callGuide = topics => `${topics}${(topics.charCodeAt(topics.length - 1) - 0xAC00) % 28 ? '은' : '는'} ${phone}로 문의해 주세요.`;
   const areaGuide = callGuide('상가 면적');
+  // 호실별 업종도 싣지 않는다. 지정·비지정만 답하고 업종은 전화 문의로 안내한다.
+  const tradeGuide = callGuide('호실별 업종');
   const unique = items => [...new Set(items)];
   const compact = text => String(text).normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   const commas = value => value.toLocaleString('ko-KR');
@@ -118,11 +117,8 @@
   const stockPattern = /잔여|공실|잔여분|남은|남았|남아|계약가능|계약할수|계약됐|계약되|팔렸|분양중|영업중/;
   const otherPattern = /수익률|예상매출|수익보장|입주일|입점일|언제입주|몇층|주차대|관리비|분양일정/;
   const contactPattern = /전화|연락|문의처|번호|모델하우스|견본주택|홍보관|주소|찾아가|운영시간|영업시간|관람시간/;
-  const trades = [
-    ['편의점', /편의점|씨유|세븐일레븐|gs25/], ['카페', /카페|커피|까페/], ['호프', /치킨|호프|치맥|맥주/],
-    ['부동산', /부동산|중개사|공인중개/], ['베이커리', /베이커리|빵집|제과|빵가게/], ['마트', /대형마트|마트|슈퍼|수퍼/],
-    ['정육', /정육|청과|수산|과일|생선/], ['비지정', /비지정|미지정|지정되지|지정안된|정해진업종없|업종이?없는|업종.{0,3}정해지지/]
-  ];
+  const tradePattern = /편의점|씨유|세븐일레븐|gs25|카페|커피|까페|치킨|호프|치맥|맥주|부동산|중개|베이커리|빵|제과|마트|슈퍼|수퍼|정육|청과|수산|과일|생선|약국|병원|학원|식당|음식점|미용|세탁|추천/;
+  const openPattern = /비지정|미지정|지정되지|지정안된|정해진업종없|업종이?없는|업종.{0,3}정해지지/;
 
   function features(raw) {
     const text = compact(raw)
@@ -231,29 +227,32 @@
     return reply(line, ['brief-overview', ...(size ? ['leaf-contact'] : [])]);
   }
 
-  function sectorAnswer(rows, query, sectors) {
-    if (sectors.length) {
-      const matches = rows.filter(r => sectors.some(s => (r.trade || '비지정').includes(s)));
-      if (!matches.length) return reply(`해당 범위의 호실표에서 요청하신 업종을 찾을 수 없습니다. 입점 가능 여부는 분양 문의 ${phone}에서 확인해 주세요.`, [...rows.map(r => r.source), 'leaf-contact'], 'not_found');
-      const groups = new Map();
-      for (const r of matches) {
-        const name = `${location(r)}|${r.trade || '정해진 업종 없음'}`;
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(r.number);
-      }
-      const lines = [...groups].map(([group, numbers]) => {
-        const [place, use] = group.split('|');
-        return `${place} ${numbers.join('·')}호 · ${use}`;
-      });
-      const note = matches.some(r => (r.trade || '').includes('일괄')) ? '여러 호실이 ‘일괄’로 표시된 경우, 함께 계약하는 조건은 분양 문의처에 확인해 주세요.' : '실제 입점 여부는 분양 문의처에서 확인해 주세요.';
-      return reply(`분양 자료에서 해당하는 호실 ${matches.length}개를 찾았습니다.\n${lines.join('\n')}\n${note}`, matches.map(r => r.source));
+  const kindName = row => row.designated ? '지정 상가' : '비지정 상가';
+  function numberText(numbers) {
+    const runs = [];
+    for (const n of numbers) {
+      const last = runs[runs.length - 1];
+      if (last && n === last[1] + 1) last[1] = n;
+      else runs.push([n, n]);
     }
-    if (query.includes('추천')) {
-      const keys = unique(rows.map(r => `brief-${r.zone}-recommendations`)).filter(k => bySource.has(k));
-      if (keys.length) return reply(keys.map(k => bySource.get(k).text).join('\n'), keys);
-    }
-    const list = unique(rows.filter(r => r.trade).map(r => r.trade.replace('(일괄)', ''))).join(', ');
-    return reply(`입점 업종은 ${list} 등입니다. ${rows.some(r => !r.trade) ? '아직 업종이 정해지지 않은 호실도 있습니다. ' : ''}찾으시는 업종이나 호실 번호를 알려 주세요.`, rows.map(r => r.source));
+    return runs.map(([a, b]) => a === b ? a : b === a + 1 ? `${a}·${b}` : `${a}~${b}`).join('·') + '호';
+  }
+
+  function kindAnswer(rows, query, asksTrade) {
+    const ids = unique(rows.map(r => r.source));
+    const set = rows.filter(r => r.designated), open = rows.filter(r => !r.designated);
+    const place = rows.length === rooms.length ? '' : unique(rows.map(location)).length === 1 ? location(rows[0]) : `${rows[0].zone}단지`;
+    const counts = [set.length && `지정 ${set.length}호실`, open.length && `비지정 ${open.length}호실`].filter(Boolean).join(', ');
+    const summary = `${place || '전체'} 상가 ${rows.length}호실은 ${counts}입니다.`;
+    const wantsOpen = openPattern.test(query);
+    const wantsSet = /지정/.test(query.replace(/비지정|미지정|지정되지|지정안된/g, ''));
+    if (asksTrade || wantsOpen === wantsSet) return reply(`${summary}\n${tradeGuide}`, [...ids, 'leaf-contact']);
+    const picked = wantsOpen ? open : set, name = wantsOpen ? '비지정 상가' : '지정 상가';
+    if (!picked.length) return reply(`${place}에는 ${name}가 없습니다. ${rows.length}호실 모두 ${wantsOpen ? '지정 상가' : '비지정 상가'}입니다.`, ids);
+    const groups = new Map();
+    for (const r of picked) groups.set(location(r), [...(groups.get(location(r)) || []), r.number]);
+    const lines = [...groups].map(([where, numbers]) => `${where} ${numberText(numbers)}`);
+    return reply(`${name}는 ${picked.length}호실입니다.\n${lines.join('\n')}`, unique(picked.map(r => r.source)));
   }
 
   function answer(messages) {
@@ -267,7 +266,8 @@
     if (zones.some(z => !complexes.has(z))) return reply('이번 상가 분양 자료의 대상은 1·2·3·5단지입니다. 어느 단지를 확인할까요?', ['brief-overview'], 'clarification');
     const rows = rooms.filter(r => (!zones.length || zones.includes(r.zone)) && (!wing || r.wing === wing));
     if (wing && !rows.length) return reply('선택한 단지에는 해당 동이 표시되어 있지 않습니다. 배치도의 단지와 동 표기를 확인해 주세요.', ['brief-overview'], 'clarification');
-    const sectors = trades.filter(([, regex]) => regex.test(q)).map(([name]) => name);
+    const asksTrade = tradePattern.test(q);
+    const asksKind = asksTrade || openPattern.test(q) || /지정|업종/.test(q);
     const ratio = /101[:대]1|호실당|호당|배후|세대당|101세대|100세대|한호실당/.test(q) || intent === 'ratio';
     // 면적을 물은 뒤 단지·동을 되물은 경우에도 면적 안내를 이어 간다.
     const asked = /어느 단지|어느 동/.test(messages[messages.length - 2]?.content || '');
@@ -278,19 +278,18 @@
     const contact = contactPattern.test(q) || intent === 'contact';
     if (ratio) return overview(zones, q, false);
     if (/독점|경쟁업종|호실별업종지정분양/.test(q) && !numbers.length) {
-      return reply('호실별 업종 지정 분양 (일부미지정)입니다. 관심 호실을 선택하면 지정 업종을 확인할 수 있습니다.', ['final-retail']);
+      return reply('호실별 업종 지정 분양 (일부미지정)입니다. 관심 호실을 선택하면 지정 상가인지 비지정 상가인지 확인할 수 있습니다.', ['final-retail']);
     }
 
     let result;
-    if (numbers.length && ((!price && !stock && !other && !contact) || area || sectors.length || q.includes('업종'))) {
+    if (numbers.length && ((!price && !stock && !other && !contact) || area || asksKind)) {
       if (!zones.length) return reply(`어느 단지의 ${numbers.join('·')}호인가요? 1·2·3·5단지 중 단지를 알려 주세요.`, ['brief-overview'], 'clarification');
       const matches = rows.filter(r => numbers.includes(r.number));
       if (unique(matches.map(r => r.number)).length !== numbers.length) return reply('선택한 단지·동의 호실표에서 요청한 번호를 확인할 수 없습니다. 배치도에서 번호를 확인해 주세요.', rows.map(r => r.source), 'not_found');
       if (!wing && unique(matches.map(r => `${r.zone}-${r.number}`)).length < matches.length) return reply(`3단지는 A동과 B동에 같은 호수가 있습니다. 어느 동의 ${numbers.join('·')}호인지 알려 주세요.`, matches.map(r => r.source), 'clarification');
-      const lines = matches.map(r => r.trade
-        ? `${location(r)} ${r.number}호의 입점 업종은 ${r.trade}입니다.`
-        : `${location(r)} ${r.number}호는 아직 정해진 입점 업종이 없습니다.`);
-      result = reply(lines.join('\n'), matches.map(r => r.source));
+      const lines = matches.map(r => `${location(r)} ${r.number}호는 ${kindName(r)}입니다.`);
+      const trade = asksTrade || q.includes('업종');
+      result = reply(lines.join('\n') + (trade ? `\n${tradeGuide}` : ''), [...matches.map(r => r.source), ...(trade ? ['leaf-contact'] : [])]);
     }
     if (price || stock || other) {
       const topics = [area && '상가 면적', price && '분양가·납부 조건', stock && '현재 잔여 호실과 계약 가능 여부', other && '요청하신 세부 조건'].filter(Boolean).join(', ');
@@ -304,15 +303,15 @@
       if (/시간|휴무|예약|영업일|몇시|주말/.test(q)) line += ' 운영 시간과 예약 방법은 분양 자료에 없어 방문 전 전화로 확인해 주세요.';
       return reply(line, ['leaf-contact']);
     }
-    if (sectors.length || intent === 'industry' || q.includes('업종')) {
-      const found = sectorAnswer(rows, q, sectors);
+    if (asksKind || intent === 'industry') {
+      const found = kindAnswer(rows, q, asksTrade);
       return area ? reply(`${found.answer}\n${areaGuide}`, [...found.sources.map(s => s.id), 'leaf-contact'], found.kind) : found;
     }
     if (area && /가장|제일|최대|최소/.test(q)) return reply(areaGuide, ['leaf-contact']);
     if (intent === 'overview' || (zones.length && /단지|동|호/.test(q) && q.length < 18) || /규모|세대수/.test(q)) return overview(zones, q, area);
-    if (area || intent === 'room') return reply(`${areaGuide} 입점 업종은 “5단지 102호”처럼 단지와 호수를 적어 주시면 찾아 드립니다.`, ['leaf-contact']);
-    if (/^(안녕(?:하세요|하십니까)?|감사(?:합니다|해요)?|고마워요?)[!?.~]*$/.test(q)) return reply('단지별 세대 수와 호실별 입점 업종, 모델하우스 위치를 분양 자료에서 찾아드립니다.', [], 'clarification');
-    return reply('이 질문은 제공된 상가 자료에서 답을 찾기 어렵습니다. 단지별 규모나 호실별 입점 업종을 질문해 주세요.', [], 'not_found');
+    if (area || intent === 'room') return reply(`${areaGuide} 지정·비지정 구분은 “5단지 102호”처럼 단지와 호수를 적어 주시면 찾아 드립니다.`, ['leaf-contact']);
+    if (/^(안녕(?:하세요|하십니까)?|감사(?:합니다|해요)?|고마워요?)[!?.~]*$/.test(q)) return reply('단지별 세대 수와 지정·비지정 호실, 모델하우스 위치를 분양 자료에서 찾아드립니다.', [], 'clarification');
+    return reply('이 질문은 제공된 상가 자료에서 답을 찾기 어렵습니다. 단지별 규모나 지정·비지정 호실을 질문해 주세요.', [], 'not_found');
   }
 
   window.doanHostedAnswer = answer;
