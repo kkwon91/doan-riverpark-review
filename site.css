@@ -132,6 +132,7 @@ button[hidden], [hidden] { display: none !important; }
 .mark-2 { left: 28%; top: 21%; }
 .estate-figure figcaption { margin-top: 10px; font-weight: 600; font-size: 15px; color: var(--ink); }
 .estate-figure figcaption span { font-weight: 400; color: var(--muted); margin-left: 9px; }
+.estate-note { display: block; margin-top: 5px; padding-left: .75em; text-indent: -.75em; color: var(--muted); font-size: 12.5px; font-weight: 400; line-height: 1.55; letter-spacing: -.02em; text-wrap: pretty; }
 .estate-facts h3 { margin-bottom: 14px; font-size: 24px; line-height: 1.3; letter-spacing: -.045em; font-weight: 680; }
 .estate-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 16px; line-height: 1.5; text-align: left; }
 .estate-table th, .estate-table td { padding: 12px 0; border-bottom: 1px solid #ced4d0; vertical-align: top; }
@@ -278,6 +279,7 @@ dialog::backdrop { background: rgba(20,30,25,.38); }
   .estate-tab { min-height: 50px; font-size: 17px; }
   .estate-panel { padding-top: 18px; gap: 22px; }
   .estate-figure figcaption span { display: block; margin-left: 0; font-size: 13px; }
+  .estate-note { margin-top: 4px; font-size: 11.5px; }
   .estate-mark { padding: 2px 7px; font-size: 12px; }
   .estate-facts h3 { font-size: 21px; margin-bottom: 10px; }
   .estate-table { font-size: 15px; }
@@ -333,3 +335,4 @@ dialog::backdrop { background: rgba(20,30,25,.38); }
 /* 투시도 이름이 길어 좁은 화면에서는 두 줄로 쌓는다 */
 @media (max-width: 900px) { .hero-caption { flex-direction: column; align-items: flex-start; gap: 1px; width: max-content; max-width: none; } }
 @media (max-width: 350px) { .hero-caption { padding: 6px 7px; font-size: 12px; } }
+@media (min-width: 801px) and (max-width: 899px) { .header-phone { width: 40px; height: 42px; justify-content: center; } .header-phone .ico { width: 19px; height: 19px; } .header-phone span { display: none; } }
