@@ -30,7 +30,7 @@
 
   const views = [
     { image: 'river', project: '도안리버파크', title: '1단지(5BL)', alt: '수변 산책로 너머로 이어지는 힐스테이트 도안리버파크 주거동 투시도' },
-    { image: 'garden', project: '도안리버파크 2차', title: '3단지(2BL)', alt: '녹지에서 바라본 힐스테이트 도안리버파크 주거동 외관 투시도' },
+    { image: 'view-3bl', project: '도안리버파크 2차', title: '3단지(2BL)', alt: '도로와 하천 사이에 선 힐스테이트 도안리버파크 2차 3단지 투시도' },
     { image: 'district', project: '도안리버파크', title: '1단지(5BL)', alt: '단지 앞 다리와 수변 녹지를 함께 담은 도안리버파크 파노라마 투시도' },
   ];
   let viewIndex = 0;
