@@ -77,7 +77,7 @@
       {"id":"final-retail","document":"상가 분양 안내 판촉물(12월 7일)","page":5,"title":"상가 규모와 업종 지정","text":"4,643세대의 생활을 채우는 단, 46개의 상가! 호실별 업종 지정 분양 (일부미지정)."},
       {"id":"leaf-contact","document":"상가 분양 안내 판촉물(12월 7일)","page":5,"title":"모델하우스와 분양 문의","text":"모델하우스 주소 대전광역시 서구 도안동 1557. 분양 문의 전화 1551-5329. 모델하우스 운영시간, 예약 방법과 각 상가의 상세 지번은 분양 자료에 기재되어 있지 않습니다."},
       {"id":"leaf-terms","document":"상가 업종도(12월 16일)","page":1,"title":"분양 자료의 안내 범위","text":"상가 업종도에는 1·2·3·5단지 호실별 위치와 지정·비지정 구분이 실려 있습니다. 분양가, 계약금·중도금·잔금, 임대료, 실시간 잔여·계약·입점·영업 현황, 예상 매출이나 수익률은 이 자료에 없습니다. 상가 면적과 호실별 업종, 실제 계약 여부는 분양 문의처에서 확인해야 합니다."},
-      {"id":"leaf-sectors","document":"상가 업종도(12월 16일)","page":1,"title":"단지별 지정·비지정 호실 수","text":"전체 46호실 중 지정 35호실, 비지정 11호실입니다. 1단지는 지정 10호실, 비지정 2호실입니다. 2단지는 지정 10호실, 비지정 2호실입니다. 3단지는 지정 13호실, 비지정 4호실입니다. 5단지는 지정 2호실, 비지정 3호실입니다. 세부 계약·입점 조건은 분양 문의처에서 확인합니다."},
+      {"id":"leaf-sectors","document":"상가 업종도(12월 16일)","page":1,"title":"단지별 지정·비지정 호실 수","text":"지정 상가(업종 독점권 부여) / 비지정 상가(지정 업종 외 자유 입점). 전체 46호실 중 지정 35호실, 비지정 11호실입니다. 1단지는 지정 10호실, 비지정 2호실입니다. 2단지는 지정 10호실, 비지정 2호실입니다. 3단지는 지정 13호실, 비지정 4호실입니다. 5단지는 지정 2호실, 비지정 3호실입니다. 세부 계약·입점 조건은 분양 문의처에서 확인합니다."},
       {"id":"brief-1","document":"부동산 배포자료","page":4,"title":"1단지 입지 및 개요","text":"1단지 공동주택 1,124세대. 단지 내 상가 1개동 12호실."},
       {"id":"leaf-1-units","document":"상가 업종도(12월 16일)","page":1,"title":"1단지 지정·비지정 호실","text":"1단지 12호실. 아래 순서는 호실, 구분입니다.\n101호 | 지정\n102호 | 지정\n103호 | 지정\n104호 | 지정\n105호 | 지정\n106호 | 지정\n107호 | 지정\n108호 | 지정\n109호 | 지정\n110호 | 지정\n111호 | 비지정\n112호 | 비지정"},
       {"id":"brief-2","document":"부동산 배포자료","page":6,"title":"2단지 입지 및 개요","text":"2단지 공동주택 1,437세대. 단지 내 상가 2개동 12호실."},
@@ -228,6 +228,7 @@
   }
 
   const kindName = row => row.designated ? '지정 상가' : '비지정 상가';
+  const kindNote = '지정 상가에는 업종 독점권이 부여됩니다. 비지정 상가에는 지정 업종 외의 업종이 자유롭게 들어올 수 있습니다.';
   function numberText(numbers) {
     const runs = [];
     for (const n of numbers) {
@@ -246,6 +247,7 @@
     const summary = `${place || '전체'} 상가 ${rows.length}호실은 ${counts}입니다.`;
     const wantsOpen = openPattern.test(query);
     const wantsSet = /지정/.test(query.replace(/비지정|미지정|지정되지|지정안된/g, ''));
+    if (!asksTrade && !query.includes('업종') && wantsOpen === wantsSet) return reply(`${summary}\n${kindNote}`, [...ids, 'leaf-sectors']);
     if (asksTrade || wantsOpen === wantsSet) return reply(`${summary}\n${tradeGuide}`, [...ids, 'leaf-contact']);
     const picked = wantsOpen ? open : set, name = wantsOpen ? '비지정 상가' : '지정 상가';
     if (!picked.length) return reply(`${place}에는 ${name}가 없습니다. ${rows.length}호실 모두 ${wantsOpen ? '지정 상가' : '비지정 상가'}입니다.`, ids);
@@ -267,7 +269,7 @@
     const rows = rooms.filter(r => (!zones.length || zones.includes(r.zone)) && (!wing || r.wing === wing));
     if (wing && !rows.length) return reply('선택한 단지에는 해당 동이 표시되어 있지 않습니다. 배치도의 단지와 동 표기를 확인해 주세요.', ['brief-overview'], 'clarification');
     const asksTrade = tradePattern.test(q);
-    const asksKind = asksTrade || openPattern.test(q) || /지정|업종/.test(q);
+    const asksKind = asksTrade || openPattern.test(q) || /지정|업종|독점/.test(q);
     const ratio = /101[:대]1|호실당|호당|배후|세대당|101세대|100세대|한호실당/.test(q) || intent === 'ratio';
     // 면적을 물은 뒤 단지·동을 되물은 경우에도 면적 안내를 이어 간다.
     const asked = /어느 단지|어느 동/.test(messages[messages.length - 2]?.content || '');
@@ -275,10 +277,10 @@
     const price = pricePattern.test(q) || (intent === 'price' && !area);
     const stock = stockPattern.test(q) || intent === 'stock';
     const other = otherPattern.test(q) || intent === 'other_terms';
-    const contact = contactPattern.test(q) || intent === 'contact';
+    const contact = contactPattern.test(q) || (intent === 'contact' && !asksKind);
     if (ratio) return overview(zones, q, false);
     if (/독점|경쟁업종|호실별업종지정분양/.test(q) && !numbers.length) {
-      return reply('호실별 업종 지정 분양 (일부미지정)입니다. 관심 호실을 선택하면 지정 상가인지 비지정 상가인지 확인할 수 있습니다.', ['final-retail']);
+      return reply(`${kindNote}\n전체 상가 46호실 중 지정 상가는 35호실, 비지정 상가는 11호실입니다.`, ['leaf-sectors']);
     }
 
     let result;
@@ -288,8 +290,10 @@
       if (unique(matches.map(r => r.number)).length !== numbers.length) return reply('선택한 단지·동의 호실표에서 요청한 번호를 확인할 수 없습니다. 배치도에서 번호를 확인해 주세요.', rows.map(r => r.source), 'not_found');
       if (!wing && unique(matches.map(r => `${r.zone}-${r.number}`)).length < matches.length) return reply(`3단지는 A동과 B동에 같은 호수가 있습니다. 어느 동의 ${numbers.join('·')}호인지 알려 주세요.`, matches.map(r => r.source), 'clarification');
       const lines = matches.map(r => `${location(r)} ${r.number}호는 ${kindName(r)}입니다.`);
-      const trade = asksTrade || q.includes('업종');
-      result = reply(lines.join('\n') + (trade ? `\n${tradeGuide}` : ''), [...matches.map(r => r.source), ...(trade ? ['leaf-contact'] : [])]);
+      const exclusive = q.includes('독점');
+      if (exclusive) lines.push(kindNote);
+      const trade = !exclusive && (asksTrade || q.includes('업종'));
+      result = reply(lines.join('\n') + (trade ? `\n${tradeGuide}` : ''), [...matches.map(r => r.source), ...(exclusive ? ['leaf-sectors'] : []), ...(trade ? ['leaf-contact'] : [])]);
     }
     if (price || stock || other) {
       const topics = [area && '상가 면적', price && '분양가·납부 조건', stock && '현재 잔여 호실과 계약 가능 여부', other && '요청하신 세부 조건'].filter(Boolean).join(', ');

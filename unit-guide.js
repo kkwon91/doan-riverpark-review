@@ -34,12 +34,13 @@
   window.doanReviewContext = () => explicitSelection && complexes ? {plan:plan().key, room:room().number} : null;
 
   const kinds = {set: '지정 상가', open: '비지정 상가'};
+  const terms = {set: '업종 독점권 부여', open: '지정 업종 외 자유 입점'};
   const kind = entry => entry.designated ? 'set' : 'open';
   const kindName = entry => kinds[kind(entry)];
   const kindCounts = rooms => Object.keys(kinds).map(key => [key, rooms.filter(entry => kind(entry) === key).length]).filter(([, total]) => total);
   function legend() {
     return kindCounts(plan().rooms).map(([key, total]) =>
-      `<span><i class="ug-swatch ug-tone-${key}"></i>${kinds[key]} ${total}호실</span>`
+      `<span><i class="ug-swatch ug-tone-${key}"></i>${kinds[key]}(${terms[key]}) ${total}호실</span>`
     ).join('') + '<span><i class="ug-swatch ug-swatch-picked"></i>선택한 호실</span>';
   }
   // The leaflet depicts these wings separately. Stack their original extents
@@ -127,7 +128,7 @@
           <tbody>${tableRows()}</tbody>
         </table></div>
       </details>
-      <p class="ug-source"><b>지정 상가</b>는 들어올 업종이 정해진 호실이고, <b>비지정 상가</b>에는 지정 업종 외의 업종이 자유롭게 들어올 수 있습니다.<br>상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.<br>지정·비지정 구분은 2026년 12월 16일 상가 업종도 기준입니다.</p>`;
+      <p class="ug-source"><b>지정 상가</b>에는 업종 독점권이 부여됩니다. <b>비지정 상가</b>에는 지정 업종 외의 업종이 자유롭게 들어올 수 있습니다.<br>상가 관리단 구성 이후 관리규약 및 관련 절차에 따라 업종 변경 가능성이 있습니다. 계약 전 해당 호실의 계약 조건과 지정 업종 및 업종 제한의 적용 범위를 반드시 확인하시기 바랍니다.<br>지정·비지정 구분은 2026년 12월 16일 상가 업종도 기준입니다.</p>`;
     selectRoom(roomIndex);
   }
 
