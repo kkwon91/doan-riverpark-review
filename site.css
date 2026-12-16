@@ -115,9 +115,8 @@ button[hidden], [hidden] { display: none !important; }
 .overview-table thead th { font-weight: 500; }
 .overview-table tbody th { font-weight: 550; }
 .overview-table tfoot { color: var(--wine); font-weight: 700; }
-.data-note, .source-note { font-size: 14px; color: #4e5a52; line-height: 1.65; }
+.data-note { font-size: 14px; color: #4e5a52; line-height: 1.65; }
 .data-note { margin-top: 18px; }
-.source-note { margin-top: 6px; font-size: 13px; }
 
 .estate-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-bottom: 1px solid #a1a9a5; }
 .estate-tab { min-height: 54px; margin-bottom: -1px; padding: 13px 8px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font-size: 19px; font-weight: 680; line-height: 1.25; letter-spacing: -.03em; }
